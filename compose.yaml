@@ -108,6 +108,13 @@ services:
 
     stop_grace_period: 30s
 
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/actuator/health" ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
     networks:
       - edge
       - data
@@ -126,7 +133,7 @@ services:
 
     depends_on:
       backend:
-        condition: service_started
+        condition: service_healthy
 
     networks:
       - edge
