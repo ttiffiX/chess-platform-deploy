@@ -77,11 +77,11 @@ services:
       APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-http://localhost:8080}
 
       # MongoDB
-      MONGO_URI: mongodb://mongodb:27017/chess_db
+      MONGO_URI: ${MONGO_URI:-mongodb://mongodb:27017/chess_db}
 
       # Redis
-      REDIS_HOST: redis
-      REDIS_PORT: "6379"
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PORT: ${REDIS_PORT:-6379}
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
 
       # JWT
